@@ -3,10 +3,12 @@ from django import forms
 from .models import ArticleImage
 
 
+class MultipleFileInput(forms.ClearableFileInput):
+    allow_multiple_selected = True
+
+
 class ArticleImageForm(forms.ModelForm):
-    image = forms.ImageField(
-        widget=forms.ClearableFileInput(attrs={'multiple': True})
-    )
+    image = forms.ImageField(widget=MultipleFileInput())
 
     class Meta:
         model = ArticleImage
